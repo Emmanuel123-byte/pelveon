@@ -1,5 +1,9 @@
+import Faq from './components/Faq'
+import Footer from './components/Footer'
 import Hero from './components/Hero'
 import Navbar from './components/Navbar'
+import OurWork from './components/OurWork'
+import WhatWeDo from './components/WhatWeDo'
 import './App.css'
 
 function App() {
@@ -8,7 +12,11 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <WhatWeDo />
+        <OurWork />
+        <Faq />
       </main>
+      <Footer />
     </div>
   )
 }
