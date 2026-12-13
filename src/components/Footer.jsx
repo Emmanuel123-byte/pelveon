@@ -10,7 +10,7 @@ const LINK_COLUMNS = [
   ],
   [
     { label: 'Pricing', href: '/pricing' },
-    { label: 'Documentation', href: '/docs' },
+    { label: 'Our Work', href: '/#work' },
     { label: 'My plan', href: '/my-plan' },
   ],
 ]
