@@ -3,10 +3,10 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Icon from './Icon'
 
 const links = [
-  { label: 'Services', href: '#services' },
-  { label: 'Our Work', href: '#work' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Our Work', href: '/#work' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
 ]
 
 function Navbar() {
@@ -36,7 +36,7 @@ function Navbar() {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className="navbar"
     >
-      <a className="nav-brand" href="#top" aria-label="Pelveon home">
+      <a className="nav-brand" href="/#top" aria-label="Pelveon home">
         <span className="logo-mark">p</span>
         <span className="nav-wordmark">pelveon</span>
       </a>
