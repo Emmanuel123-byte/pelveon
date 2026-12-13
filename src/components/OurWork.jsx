@@ -1,9 +1,10 @@
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import './OurWork.css'
 
 const PROJECTS = [
   {
     id: 'nova-studio',
-    index: '01',
     title: 'Nova Studio',
     category: 'Website · Development',
     description:
@@ -15,11 +16,10 @@ const PROJECTS = [
   },
   {
     id: 'flow',
-    index: '02',
     title: 'Flow',
     category: 'SaaS · Product',
     description:
-      'A project platform for distributed teams boards, timelines and role-based access, built on a realtime API.',
+      'A project platform for distributed teams boards, timelines and role based access, built on a realtime API.',
     year: '2026',
     role: 'Product design & engineering',
     image: '/work/flow.svg',
@@ -27,7 +27,6 @@ const PROJECTS = [
   },
   {
     id: 'aperture',
-    index: '03',
     title: 'Aperture',
     category: 'Mobile · iOS',
     description:
@@ -39,7 +38,6 @@ const PROJECTS = [
   },
   {
     id: 'atlas',
-    index: '04',
     title: 'Atlas',
     category: 'Brand · Design System',
     description:
@@ -51,7 +49,6 @@ const PROJECTS = [
   },
   {
     id: 'signal',
-    index: '05',
     title: 'Signal',
     category: 'Media · Motion',
     description:
@@ -63,7 +60,6 @@ const PROJECTS = [
   },
   {
     id: 'meridian',
-    index: '06',
     title: 'Meridian',
     category: 'Data · Cloud',
     description:
@@ -92,12 +88,25 @@ function Arrow() {
 }
 
 function ProjectRow({ project, index }) {
+  const rowRef = useRef(null)
+  const reduceMotion = useReducedMotion()
   const isDark = index % 2 === 1
   const reverse = index % 2 === 1
   const headingId = `project-${project.id}`
 
+  const { scrollYProgress } = useScroll({
+    target: rowRef,
+    offset: ['start end', 'end start'],
+  })
+
+  // Alternate rows drift in opposite directions as they pass the viewport.
+  const distance = index % 2 === 0 ? 5 : -5
+  const x = useTransform(scrollYProgress, [0, 1], [`${distance}%`, `${-distance}%`])
+
   return (
-    <article
+    <motion.article
+      ref={rowRef}
+      style={reduceMotion ? undefined : { x }}
       className={`work-row ${isDark ? 'work-row--dark' : 'work-row--light'} ${
         reverse ? 'work-row--reverse' : ''
       }`}
@@ -108,20 +117,15 @@ function ProjectRow({ project, index }) {
           <img
             className="work-row__img"
             src={project.image}
-            alt={`${project.title} — ${project.category}`}
+            alt={`${project.title}, ${project.category}`}
             loading="lazy"
             decoding="async"
             draggable={false}
           />
-          <span className="work-row__index" aria-hidden="true">
-            {project.index}
-          </span>
         </figure>
 
         <div className="work-row__copy">
           <p className="work-row__kicker">
-            <span className="work-row__kicker-index">{project.index}</span>
-            <span className="work-row__line" aria-hidden="true" />
             <span>{project.category}</span>
           </p>
 
@@ -150,7 +154,7 @@ function ProjectRow({ project, index }) {
           ) : null}
         </div>
       </div>
-    </article>
+    </motion.article>
   )
 }
 
@@ -160,8 +164,6 @@ export default function OurWork() {
       <div className="our-work__head">
         <div className="our-work__heading">
           <p className="our-work__eyebrow">
-            <span className="our-work__eyebrow-index">05</span>
-            <span className="our-work__rule" aria-hidden="true" />
             <span>Our Work</span>
           </p>
           <h2 className="our-work__title">Selected projects</h2>
