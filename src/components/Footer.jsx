@@ -5,7 +5,7 @@ const LINK_COLUMNS = [
   [
     { label: 'Features', href: '/features' },
     { label: 'Website audit', href: '/website-audit' },
-    { label: 'Projects', href: '/projects' },
+    { label: 'Projects', href: '/#work' },
     { label: 'Leaderboard', href: '/leaderboard' },
   ],
   [
