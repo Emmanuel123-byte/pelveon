@@ -33,13 +33,6 @@ function Hero() {
         initial={reduceMotion ? false : 'hidden'}
         animate="show"
       >
-        <motion.span variants={item} className="eyebrow-pill">
-          <span className="eyebrow-spark">
-            <Icon name="spark" size={11} />
-          </span>
-          Independent technology studio
-        </motion.span>
-
         <motion.div variants={item} className="wordmark-wrap">
           <Typewriter text="pelveon" />
         </motion.div>
