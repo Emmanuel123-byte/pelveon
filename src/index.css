@@ -5,13 +5,13 @@
   --panel-raised: #141414;
   --line: rgba(255, 255, 255, 0.1);
   --line-strong: rgba(255, 255, 255, 0.2);
-  --mist: #f2f0ec;
-  --muted: #a6a29b;
-  --dim: #7f7a73;
-  --electric: #d6c3a5;
-  --electric-bright: #ecdfc9;
-  --electric-deep: #2a2723;
-  --cyan: #cfc9c0;
+  --mist: #f3f7ff;
+  --muted: #a8b8d2;
+  --dim: #7f93b5;
+  --electric: #3d7dff;
+  --electric-bright: #8cc5ff;
+  --electric-deep: #10224a;
+  --cyan: #a9c7ff;
 
   --font-sans: 'Inter Variable', 'Graphik', ui-sans-serif, system-ui,
     -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -87,7 +87,7 @@ svg {
 }
 
 ::selection {
-  background: rgba(214, 195, 165, 0.3);
+  background: rgba(61, 125, 255, 0.28);
   color: #fff;
 }
 
