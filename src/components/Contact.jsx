@@ -185,11 +185,6 @@ export default function Contact() {
           </form>
         </section>
       </main>
-
-      <a className="cp-aqi" href="mailto:hello@pelveon.com" aria-label="Contact Aqi AI">
-        <span className="cp-aqi__dot" aria-hidden="true" />
-        <span className="cp-aqi__text">Aqi AI</span>
-      </a>
     </div>
   )
 }
