@@ -46,7 +46,7 @@ export default function Contact() {
           </h1>
 
           <p className="cp-intro">
-            Product questions, bug reports, partnerships, early access &mdash;
+            Product questions, bug reports, partnerships, early access;
             we&apos;re here for it. Send a message and we&apos;ll get back to
             you in under 24h.
           </p>
