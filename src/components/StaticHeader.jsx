@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -13,6 +13,24 @@ const NAV_LINKS = [
 
 export default function StaticHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const value = max > 0 ? (window.scrollY / max) * 100 : 0
+      setProgress(Math.min(100, Math.max(0, value)))
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
 
   return (
     <header className="cp-header">
@@ -32,6 +50,10 @@ export default function StaticHeader() {
           <span />
           <span />
         </button>
+      </div>
+
+      <div className="cp-progress" aria-hidden="true">
+        <span className="cp-progress__bar" style={{ width: `${progress}%` }} />
       </div>
 
       {menuOpen && (
