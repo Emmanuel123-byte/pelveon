@@ -155,7 +155,7 @@
   width: 0.135em;
   height: 0.135em;
   border-radius: 50%;
-  background: #d4f542;
+  background: blue;
 }
 
 /* Bottom -------------------------------------------------------------- */
@@ -186,7 +186,7 @@
 
 .footer__asterisk {
   flex: 0 0 auto;
-  color: #d4f542;
+  color: blue;
   transform: translateY(1px);
 }
 

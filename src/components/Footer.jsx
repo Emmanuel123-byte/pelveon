@@ -4,9 +4,8 @@ import './Footer.css'
 const LINK_COLUMNS = [
   [
     { label: 'Features', href: '/features' },
-    { label: 'Website audit', href: '/website-audit' },
     { label: 'Projects', href: '/#work' },
-    { label: 'Leaderboard', href: '/leaderboard' },
+    { label: 'Services', href: '/#services' },
   ],
   [
     { label: 'Pricing', href: '/pricing' },
@@ -144,10 +143,10 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copyright">
-            © 2026 Pelveon. A product of Pelveon Labs.
+            © {new Date().getFullYear()} Pelveon.
           </p>
           <p className="footer__built">
-            Built for the open web
+            We built anything
             <Asterisk />
           </p>
         </div>

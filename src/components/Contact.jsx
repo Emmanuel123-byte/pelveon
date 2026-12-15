@@ -6,7 +6,6 @@ const EMAIL = 'hello@pelveon.com'
 const initialForm = {
   name: '',
   email: '',
-  company: '',
   message: '',
 }
 
@@ -25,7 +24,6 @@ export default function Contact() {
     const lines = [
       `Name: ${form.name}`,
       `Email: ${form.email}`,
-      form.company ? `Company: ${form.company}` : null,
       '',
       'Project details:',
       form.message,
@@ -112,7 +110,7 @@ export default function Contact() {
               name="email"
               type="email"
               autoComplete="email"
-              placeholder="you@company.com"
+              placeholder="you@example.com"
               value={form.email}
               onChange={handleChange}
               required
@@ -120,31 +118,14 @@ export default function Contact() {
           </div>
 
           <div className="contact__field">
-            <label className="contact__label" htmlFor="contact-company">
-              Company <span className="contact__optional">(optional)</span>
-            </label>
-            <input
-              className="contact__input"
-              id="contact-company"
-              name="company"
-              type="text"
-              autoComplete="organization"
-              placeholder="Company or project"
-              value={form.company}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div className="contact__field">
             <label className="contact__label" htmlFor="contact-message">
-              Project details
+              Message
             </label>
             <textarea
               className="contact__input contact__textarea"
               id="contact-message"
               name="message"
-              rows="5"
-              placeholder="What are you building, and what do you need from us?"
+              placeholder="Tell us about your project..."
               value={form.message}
               onChange={handleChange}
               required

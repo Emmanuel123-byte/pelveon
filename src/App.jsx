@@ -7,6 +7,9 @@ import Navbar from './components/Navbar'
 import OurWork from './components/OurWork'
 import WhatWeDo from './components/WhatWeDo'
 import Pricing from './pages/Pricing'
+import Terms from './pages/Terms'
+import Privacy from './pages/Privacy'
+import MyPlan from './pages/MyPlan'
 import './App.css'
 
 function usePathname() {
@@ -24,12 +27,27 @@ function usePathname() {
 function App() {
   const path = usePathname()
   const isPricing = /^\/pricing\/?$/.test(path)
+  const isTerms = /^\/terms\/?$/.test(path)
+  const isPrivacy = /^\/privacy\/?$/.test(path)
+  const isMyPlan = /^\/my-plan\/?$/.test(path)
 
   useEffect(() => {
-    document.title = isPricing
-      ? 'Pricing — Pelveon'
-      : 'Pelveon — Technology Studio'
-  }, [isPricing])
+    if (isPricing) {
+      document.title = 'Pricing — Pelveon'
+    } else if (isTerms) {
+      document.title = 'Terms of Service — Pelveon'
+    } else if (isPrivacy) {
+      document.title = 'Privacy Policy — Pelveon'
+    } else if (isMyPlan) {
+      document.title = 'My Plan — Pelveon'
+    } else {
+      document.title = 'Pelveon — Technology Studio'
+    }
+  }, [isPricing, isTerms, isPrivacy, isMyPlan])
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [path])
 
   return (
     <div className="page" id="top">
@@ -37,6 +55,12 @@ function App() {
       <main>
         {isPricing ? (
           <Pricing />
+        ) : isTerms ? (
+          <Terms />
+        ) : isPrivacy ? (
+          <Privacy />
+        ) : isMyPlan ? (
+          <MyPlan />
         ) : (
           <>
             <Hero />
