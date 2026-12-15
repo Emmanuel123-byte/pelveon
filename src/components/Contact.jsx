@@ -1,17 +1,40 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './Contact.css'
 
 const EMAIL = 'hello@pelveon.com'
 
-const initialForm = {
-  name: '',
-  email: '',
-  message: '',
-}
+const NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Our work', href: '/#work' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Pricing', href: '/pricing' },
+  { label: 'My plan', href: '/my-plan' },
+  { label: 'Terms of service', href: '/terms' },
+  { label: 'Privacy', href: '/privacy' },
+  { label: 'Contact', href: '/contact' },
+]
 
 export default function Contact() {
-  const [form, setForm] = useState(initialForm)
+  const [progress, setProgress] = useState(0)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('')
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      const value = max > 0 ? (window.scrollY / max) * 100 : 0
+      setProgress(Math.min(100, Math.max(0, value)))
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -25,11 +48,11 @@ export default function Contact() {
       `Name: ${form.name}`,
       `Email: ${form.email}`,
       '',
-      'Project details:',
+      'Message:',
       form.message,
-    ].filter(Boolean)
+    ]
 
-    const subject = encodeURIComponent(`New project enquiry — ${form.name}`)
+    const subject = encodeURIComponent(`New enquiry — ${form.name}`)
     const body = encodeURIComponent(lines.join('\n'))
 
     setStatus('Opening your email app…')
@@ -37,125 +60,136 @@ export default function Contact() {
   }
 
   return (
-    <section className="contact" id="contact" aria-labelledby="contact-title">
-      <div className="contact__ambient" aria-hidden="true" />
+    <div className="contact-page">
+      <div className="contact-page__grid" aria-hidden="true" />
 
-      <div className="contact__inner">
-        <div className="contact__intro">
-          <p className="contact__eyebrow">
-            <span className="contact__dot" aria-hidden="true" />
+      <header className="cp-header">
+        <div className="cp-header__inner">
+          <a className="cp-brand" href="/" aria-label="Pelveon home">
+            pelveon<span className="cp-brand__dot">.</span>
+          </a>
+
+          <button
+            type="button"
+            className="cp-menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="cp-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
+
+        <div className="cp-progress" aria-hidden="true">
+          <span className="cp-progress__bar" style={{ width: `${progress}%` }} />
+        </div>
+
+        {menuOpen && (
+          <nav className="cp-nav" id="cp-nav" aria-label="Primary">
+            {NAV_LINKS.map((link) => (
+              <a key={link.href + link.label} href={link.href} onClick={() => setMenuOpen(false)}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        )}
+      </header>
+
+      <main className="cp-main">
+        <div className="cp-hero">
+          <p className="cp-eyebrow">
+            <span className="cp-eyebrow__square" aria-hidden="true" />
             Contact
           </p>
 
-          <h2 className="contact__title" id="contact-title">
-            Have a project in mind?
-            <br />
-            <span className="contact__accent">Let&apos;s talk.</span>
-          </h2>
+          <h1 className="cp-title">
+            Let&apos;s talk<span className="cp-title__dot">.</span>
+          </h1>
 
-          <p className="contact__lede">
-            Tell us what you are building, where you are in the process, and
-            what success looks like. We will come back within one business day
-            with clear next steps.
+          <p className="cp-intro">
+            Product questions, bug reports, partnerships, early access &mdash;
+            we&apos;re here for it. Send a message and we&apos;ll get back to
+            you in under 24h.
           </p>
-
-          <ul className="contact__details">
-            <li className="contact__detail">
-              <span className="contact__detail-label">Email</span>
-              <a className="contact__email" href={`mailto:${EMAIL}`}>
-                {EMAIL}
-              </a>
-            </li>
-            <li className="contact__detail">
-              <span className="contact__detail-label">Studio</span>
-              <span className="contact__detail-value">
-                Lagos, Nigeria — working worldwide
-              </span>
-            </li>
-            <li className="contact__detail">
-              <span className="contact__detail-label">Availability</span>
-              <span className="contact__detail-value">
-                <span className="contact__status-dot" aria-hidden="true" />
-                Now booking new projects
-              </span>
-            </li>
-          </ul>
         </div>
 
-        <form className="contact__form" onSubmit={handleSubmit}>
-          <div className="contact__field">
-            <label className="contact__label" htmlFor="contact-name">
-              Name
-            </label>
-            <input
-              className="contact__input"
-              id="contact-name"
-              name="name"
-              type="text"
-              autoComplete="name"
-              placeholder="Your name"
-              value={form.name}
-              onChange={handleChange}
-              required
-            />
+        <section className="cp-card" aria-labelledby="cp-card-title">
+          <div className="cp-card__head">
+            <h2 className="cp-card__title" id="cp-card-title">Get in touch</h2>
+            <p className="cp-card__sub">
+              Tell us what you need. We&apos;ll take it from there.
+            </p>
           </div>
 
-          <div className="contact__field">
-            <label className="contact__label" htmlFor="contact-email">
-              Email
-            </label>
-            <input
-              className="contact__input"
-              id="contact-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              value={form.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="contact__field">
-            <label className="contact__label" htmlFor="contact-message">
-              Message
-            </label>
-            <textarea
-              className="contact__input contact__textarea"
-              id="contact-message"
-              name="message"
-              placeholder="Tell us about your project..."
-              value={form.message}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <button className="contact__submit" type="submit">
-            Send message
-            <svg
-              viewBox="0 0 16 16"
-              width="15"
-              height="15"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 8h10M9 4l4 4-4 4"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+          <form className="cp-form" onSubmit={handleSubmit}>
+            <div className="cp-field">
+              <label className="cp-label" htmlFor="cp-name">
+                Name <span className="cp-required">*</span>
+              </label>
+              <input
+                className="cp-input"
+                id="cp-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                placeholder="Your name"
+                value={form.name}
+                onChange={handleChange}
+                required
               />
-            </svg>
-          </button>
+            </div>
 
-          <p className="contact__note" role="status">
-            {status || 'Replies within one business day.'}
-          </p>
-        </form>
-      </div>
-    </section>
+            <div className="cp-field">
+              <label className="cp-label" htmlFor="cp-email">
+                Email <span className="cp-required">*</span>
+              </label>
+              <input
+                className="cp-input"
+                id="cp-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={form.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="cp-field">
+              <label className="cp-label" htmlFor="cp-message">
+                Message <span className="cp-required">*</span>
+              </label>
+              <textarea
+                className="cp-input cp-input--textarea"
+                id="cp-message"
+                name="message"
+                placeholder="What's on your mind?"
+                value={form.message}
+                onChange={handleChange}
+                required
+                rows={5}
+              />
+            </div>
+
+            <div className="cp-actions">
+              <button className="cp-submit" type="submit">
+                Send message
+              </button>
+              <p className="cp-status" role="status" aria-live="polite">
+                {status || 'Replies in under 24h.'}
+              </p>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <a className="cp-aqi" href="mailto:hello@pelveon.com" aria-label="Contact Aqi AI">
+        <span className="cp-aqi__dot" aria-hidden="true" />
+        <span className="cp-aqi__text">Aqi AI</span>
+      </a>
+    </div>
   )
 }
