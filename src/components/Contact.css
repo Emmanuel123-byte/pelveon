@@ -1,13 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-.contact-page {
+:root {
   --cp-bg: #eef1f4;
   --cp-ink: #0a0a0a;
   --cp-muted: #555555;
   --cp-red: #3d7dff;
   --cp-line: #d7dce3;
   --cp-white: #ffffff;
+}
 
+.contact-page {
   position: relative;
   min-height: 100svh;
   background: var(--cp-bg);
@@ -35,9 +37,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(238, 241, 244, 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: #eef1f4;
 }
 
 .cp-header__inner {
@@ -122,7 +122,7 @@
   margin: 0 auto;
   padding: 8px 24px 20px;
   border-bottom: 1px solid rgba(10, 10, 10, 0.1);
-  background: rgba(238, 241, 244, 0.96);
+  background: #eef1f4;
 }
 
 .cp-nav a {
