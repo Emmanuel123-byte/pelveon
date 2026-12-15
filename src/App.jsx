@@ -3,7 +3,7 @@ import Contact from './components/Contact'
 import Faq from './components/Faq'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
-import Navbar from './components/Navbar'
+import StaticHeader from './components/StaticHeader'
 import OurWork from './components/OurWork'
 import WhatWeDo from './components/WhatWeDo'
 import Pricing from './pages/Pricing'
@@ -59,7 +59,7 @@ function App() {
 
   return (
     <div className="page" id="top">
-      <Navbar />
+      <StaticHeader />
       <main>
         {isPricing ? (
           <Pricing />
