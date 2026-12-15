@@ -10,6 +10,7 @@ import Pricing from './pages/Pricing'
 import Terms from './pages/Terms'
 import Privacy from './pages/Privacy'
 import MyPlan from './pages/MyPlan'
+import ContactPage from './pages/ContactPage'
 import './App.css'
 
 function usePathname() {
@@ -30,6 +31,7 @@ function App() {
   const isTerms = /^\/terms\/?$/.test(path)
   const isPrivacy = /^\/privacy\/?$/.test(path)
   const isMyPlan = /^\/my-plan\/?$/.test(path)
+  const isContact = /^\/contact\/?$/.test(path)
 
   useEffect(() => {
     if (isPricing) {
@@ -40,14 +42,20 @@ function App() {
       document.title = 'Privacy Policy — Pelveon'
     } else if (isMyPlan) {
       document.title = 'My Plan — Pelveon'
+    } else if (isContact) {
+      document.title = 'Contact — Pelveon'
     } else {
       document.title = 'Pelveon — Technology Studio'
     }
-  }, [isPricing, isTerms, isPrivacy, isMyPlan])
+  }, [isPricing, isTerms, isPrivacy, isMyPlan, isContact])
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [path])
+
+  if (isContact) {
+    return <ContactPage />
+  }
 
   return (
     <div className="page" id="top">
