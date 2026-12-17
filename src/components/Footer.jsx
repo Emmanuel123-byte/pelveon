@@ -19,27 +19,6 @@ const FINE_PRINT = [
   { label: 'Terms of service', href: '/terms' },
 ]
 
-function ExternalArrow() {
-  return (
-    <svg
-      className="footer__external-arrow"
-      viewBox="0 0 12 12"
-      width="11"
-      height="11"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M3.25 8.75 8.75 3.25M4 3.25h4.75V8"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
 function Asterisk() {
   return (
     <svg
@@ -120,15 +99,8 @@ export default function Footer() {
               </li>
             ))}
             <li>
-              <a
-                className="footer__fineprint-link footer__external"
-                href="https://labs.pelveon.com"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a className="footer__fineprint-link" href="/labs">
                 Pelveon Labs
-                <ExternalArrow />
-                <span className="footer__sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           </ul>
