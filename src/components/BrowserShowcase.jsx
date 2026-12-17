@@ -31,9 +31,17 @@ function BrowserShowcase() {
         </h4>
 
         <div className="browser-tiles">
-          <span className="tile tile-electric" />
-          <span className="tile tile-deep" />
-          <span className="tile tile-cyan" />
+          <div className="tile tile-electric tile-big">
+            <span className="tile-type tile-type--first">Ideas</span>
+          </div>
+          <div className="tile tile-deep tile-big">
+            <span className="tile-type tile-type--second">
+              into
+              <br />
+              products
+            </span>
+          </div>
+          <span className="tile tile-cyan" aria-hidden="true" />
         </div>
 
         <div className="browser-foot">
