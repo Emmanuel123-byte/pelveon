@@ -17,8 +17,8 @@ function MobileShowcase() {
         <div className="app">
           <div className="app-head">
             <div>
-              <span className="app-kicker">Aperture</span>
-              <strong>Discover</strong>
+              <span className="app-kicker">Pelveon</span>
+              <strong>Projects</strong>
             </div>
             <span className="app-avatar" />
           </div>
@@ -26,16 +26,16 @@ function MobileShowcase() {
           <div className="app-feature">
             <span className="feature-shine" />
             <div className="feature-copy">
-              <span>Featured</span>
-              <strong>Golden hour</strong>
-              <em>Light studies · 24 shots</em>
+              <span>Featured build</span>
+              <strong>Flutter app</strong>
+              <em>iOS &amp; Android · offline ready</em>
             </div>
           </div>
 
           <div className="app-chips">
             <span className="active">All</span>
-            <span>Portrait</span>
-            <span>Nature</span>
+            <span>Web</span>
+            <span>Mobile</span>
           </div>
 
           <div className="app-grid">
