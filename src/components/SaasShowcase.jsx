@@ -4,12 +4,12 @@ const columns = [
     count: 3,
     cards: [
       {
-        tag: 'Product',
-        title: 'Design system v2',
+        tag: 'Web',
+        title: 'Marketing site',
         tone: 'sky',
-        initials: 'AK',
+        initials: 'PV',
       },
-      { tag: 'Web', title: 'Marketing site', tone: 'cyan', initials: 'JM' },
+      { tag: 'Mobile', title: 'Flutter app', tone: 'cyan', initials: 'PV' },
     ],
   },
   {
@@ -17,12 +17,12 @@ const columns = [
     count: 8,
     cards: [
       {
-        tag: 'Mobile',
-        title: 'Onboarding flow',
+        tag: 'Data',
+        title: 'Live dashboard',
         tone: 'indigo',
-        initials: 'RS',
+        initials: 'PV',
       },
-      { tag: 'Platform', title: 'API gateway', tone: 'cyan', initials: 'TL' },
+      { tag: 'Brand', title: 'Graphic system', tone: 'cyan', initials: 'PV' },
     ],
   },
 ]
@@ -33,7 +33,7 @@ function SaasShowcase() {
       <div className="saas-top">
         <span className="saas-brand">
           <i />
-          flow
+          pelveon
         </span>
         <span className="saas-tabs">
           <i className="active">Board</i>
