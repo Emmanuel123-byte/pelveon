@@ -71,7 +71,7 @@ function Navbar() {
         <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
       </button>
 
-      <a className="lets-talk" href="mailto:hello@pelveon.com">
+      <a className="lets-talk" href="mailto:hello.pelveon@gmail.com">
         Let&apos;s Talk
         <Icon name="arrowUpRight" size={15} />
       </a>
@@ -125,7 +125,7 @@ function Navbar() {
 
             <a
               className="lets-talk mobile-cta"
-              href="mailto:hello@pelveon.com"
+              href="mailto:hello.pelveon@gmail.com"
               onClick={() => setOpen(false)}
             >
               Let&apos;s Talk
