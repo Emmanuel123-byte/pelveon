@@ -55,7 +55,7 @@ function Hero() {
         </motion.p>
 
         <motion.div variants={item} className="hero-actions">
-          <a className="cta-primary" href="mailto:hello@pelveon.com">
+          <a className="cta-primary" href="mailto:hello.pelveon@gmail.com">
             Start a Project
             <Icon name="arrow" size={16} />
           </a>
