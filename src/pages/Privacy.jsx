@@ -89,7 +89,7 @@ const SECTIONS = [
     number: '11',
     title: 'Contact',
     body: [
-      'If you have questions about this Privacy Policy or how we handle your information, contact us at hello@pelveon.com.',
+      'If you have questions about this Privacy Policy or how we handle your information, contact us at hello.pelveon@gmail.com.',
     ],
   },
 ]
@@ -184,8 +184,8 @@ export default function Privacy() {
           <p className="privacy__closing-text">
             If you have a privacy question or request, we&apos;re here to help.
           </p>
-          <a className="privacy__email" href="mailto:hello@pelveon.com">
-            hello@pelveon.com
+          <a className="privacy__email" href="mailto:hello.pelveon@gmail.com">
+            hello.pelveon@gmail.com
           </a>
         </div>
       </div>
