@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import './Terms.css'
+import './Privacy.css'
 
 const SECTIONS = [
   {
@@ -99,11 +99,10 @@ const SECTIONS = [
     number: '12',
     title: 'Contact',
     body: [
-      'If you have questions about these Terms of Service, please contact us at hello@pelveon.com.',
+      'If you have questions about these Terms of Service, please contact us at hello.pelveon@gmail.com.',
     ],
   },
 ]
-
 export default function Terms() {
   const rootRef = useRef(null)
 
@@ -111,105 +110,77 @@ export default function Terms() {
     const root = rootRef.current
     if (!root) return undefined
 
-    root.classList.add('terms--js')
-
-    const fillTargets = Array.from(root.querySelectorAll('[data-scrollfill]'))
-
-    const update = () => {
-      // Per-text scroll fill: turns each word/letter blue as it enters the reading zone.
-      const vh = window.innerHeight
-      const start = vh * 0.88
-      const end = vh * 0.28
-
-      fillTargets.forEach((el) => {
-        const r = el.getBoundingClientRect()
-        const range = start - end + r.height * 0.55
-        const p = Math.min(Math.max((start - r.top) / range, 0), 1)
-        el.style.setProperty('--fill', `${(p * 100).toFixed(2)}%`)
-      })
+    const items = Array.from(root.querySelectorAll('[data-reveal]'))
+    if (!('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-visible'))
+      return undefined
     }
 
-    let ticking = false
-    const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      window.requestAnimationFrame(() => {
-        update()
-        ticking = false
-      })
-    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -10% 0px' },
+    )
 
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      root.classList.remove('terms--js')
-    }
+    items.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
   }, [])
 
   return (
-    <section className="terms" aria-labelledby="terms-title" ref={rootRef}>
-      <div className="terms__scroll-shade" aria-hidden="true" />
-      <div className="terms__ambient" aria-hidden="true" />
+    <section className="privacy" aria-labelledby="privacy-title" ref={rootRef}>
+      <div className="privacy__ambient" aria-hidden="true" />
 
-      <div className="terms__inner">
-        <header className="terms__hero">
-          <p className="terms__eyebrow">
-            <span className="terms__dot" aria-hidden="true" />
+      <div className="privacy__inner">
+        <header className="privacy__hero" data-reveal>
+          <p className="privacy__eyebrow">
+            <span className="privacy__dot" aria-hidden="true" />
             Legal
           </p>
 
-          <h1 className="terms__title" id="terms-title">
-            <span className="terms-scrollfill terms-scrollfill--title" data-scrollfill>
-              Terms of
-            </span>
+          <h1 className="privacy__title" id="privacy-title">
+            Terms of
             <br />
-            <span
-              className="terms__accent terms-scrollfill terms-scrollfill--accent"
-              data-scrollfill
-            >
-              Service.
-            </span>
+            <span className="privacy__accent">Service.</span>
           </h1>
 
-          <p className="terms__lede terms-scrollfill" data-scrollfill>
+          <p className="privacy__lede">
             These terms explain how Pelveon works with clients and visitors.
             They cover what you can expect from us, what we expect from you, and
             the rules around our work, intellectual property, and use of this
             website.
           </p>
 
-          <p className="terms__meta">Last updated: December 2026</p>
+          <p className="privacy__meta">Last updated: December 2026</p>
         </header>
 
-        <div className="terms__sections">
-          {SECTIONS.map((section) => (
-            <article className="terms-section" key={section.number}>
-              <div className="terms-section__head">
-                <span className="terms-section__number">{section.number}</span>
-                <h2 className="terms-section__title">
-                  <span className="terms-scrollfill terms-scrollfill--title" data-scrollfill>
-                    {section.title}
-                  </span>
-                </h2>
+        <div className="privacy__sections">
+          {SECTIONS.map((section, index) => (
+            <article
+              className="privacy-section"
+              key={section.number}
+              data-reveal
+              style={{ '--reveal-delay': `${Math.min(index * 40, 240)}ms` }}
+            >
+              <div className="privacy-section__head">
+                <span className="privacy-section__number">{section.number}</span>
+                <h2 className="privacy-section__title">{section.title}</h2>
               </div>
-              <div className="terms-section__body">
+              <div className="privacy-section__body">
                 {section.body.map((paragraph) => (
-                  <p className="terms-section__text terms-scrollfill" data-scrollfill key={paragraph}>
+                  <p className="privacy-section__text" key={paragraph}>
                     {paragraph}
                   </p>
                 ))}
                 {section.list ? (
-                  <ul className="terms-section__list">
+                  <ul className="privacy-section__list">
                     {section.list.map((item) => (
-                      <li key={item}>
-                        <span className="terms-section__list-text terms-scrollfill" data-scrollfill>
-                          {item}
-                        </span>
-                      </li>
+                      <li key={item}>{item}</li>
                     ))}
                   </ul>
                 ) : null}
@@ -218,12 +189,12 @@ export default function Terms() {
           ))}
         </div>
 
-        <div className="terms__closing">
-          <p className="terms__closing-label">Questions?</p>
-          <p className="terms__closing-text terms-scrollfill" data-scrollfill>
-            We&apos;re happy to clarify anything in these terms.
+        <div className="privacy__closing" data-reveal>
+          <p className="privacy__closing-label">Questions?</p>
+          <p className="privacy__closing-text">
+            If you have a question about these terms, we&apos;re here to help.
           </p>
-          <a className="terms__email" href="mailto:hello@pelveon.com">
+          <a className="privacy__email" href="mailto:hello.pelveon@gmail.com">
             hello.pelveon@gmail.com
           </a>
         </div>
