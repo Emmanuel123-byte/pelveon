@@ -5,7 +5,7 @@
 .pricing {
   position: relative;
   padding: clamp(56px, 7vw, 96px) 0 clamp(88px, 10vw, 140px);
-  background: #08080b;
+  background: var(--pricing-bg);
   color: var(--mist);
   overflow: clip;
 }
