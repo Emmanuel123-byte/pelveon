@@ -2,7 +2,7 @@ import { useState } from 'react'
 import StaticHeader from '../components/StaticHeader'
 import './ContactPage.css'
 
-const EMAIL = 'hello@pelveon.com'
+const EMAIL = 'hello.pelveon@gmail.com'
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
