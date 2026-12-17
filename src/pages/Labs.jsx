@@ -189,8 +189,8 @@ export default function Labs() {
             Tell us what you want to build and we will find the right way to
             make it.
           </p>
-          <a className="labs__email" href="mailto:hello@pelveon.com">
-            hello@pelveon.com
+          <a className="labs__email" href="mailto:hello.pelveon@gmail.com">
+            hello.pelveon@gmail.com
           </a>
         </div>
       </div>
