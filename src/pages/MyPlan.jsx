@@ -223,7 +223,7 @@ export default function MyPlan() {
             <div className="plan-result__actions">
               <a
                 className="plan-result__cta"
-                href={`mailto:hello@pelveon.com?subject=${mailSubject}&body=${mailBody}`}
+                href={`mailto:hello.pelveon@gmail.com?subject=${mailSubject}&body=${mailBody}`}
               >
                 Get this plan
                 <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
