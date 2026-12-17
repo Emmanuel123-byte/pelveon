@@ -5,8 +5,8 @@
 .faq {
   position: relative;
   padding: clamp(88px, 10vw, 144px) 0 clamp(96px, 11vw, 160px);
-  background: #f4f0e8;
-  color: #171310;
+  background: var(--light-section-bg);
+  color: var(--light-section-ink);
   overflow: clip;
 }
 
@@ -30,7 +30,7 @@
   align-items: center;
   gap: 12px;
   margin: 0;
-  color: #4b453c;
+  color: var(--light-section-muted);
   font-family: var(--font-ui);
   font-size: 12px;
   font-weight: 600;
@@ -51,7 +51,7 @@
 .faq__intro {
   max-width: 48ch;
   margin: 18px auto 0;
-  color: #6d675d;
+  color: var(--light-section-muted);
   font-family: var(--font-sans);
   font-size: clamp(0.94rem, 1.05vw, 1rem);
   line-height: 1.7;
@@ -62,11 +62,11 @@
 
 .faq__list {
   margin-top: clamp(44px, 5.5vw, 64px);
-  border-top: 1px solid rgba(23, 19, 16, 0.14);
+  border-top: 1px solid var(--light-section-line);
 }
 
 .faq-item {
-  border-bottom: 1px solid rgba(23, 19, 16, 0.14);
+  border-bottom: 1px solid var(--light-section-line);
 }
 
 /* Question ------------------------------------------------------------ */
@@ -96,7 +96,7 @@
   flex: 1 1 auto;
   min-width: 0;
   padding-right: 4px;
-  color: #171310;
+  color: var(--light-section-ink);
   font-size: clamp(1.05rem, 1.5vw, 1.22rem);
   font-weight: 650;
   letter-spacing: -0.02em;
@@ -117,9 +117,9 @@
   flex: 0 0 auto;
   width: clamp(40px, 4vw, 46px);
   height: clamp(40px, 4vw, 46px);
-  border: 1px solid rgba(23, 19, 16, 0.55);
+  border: 1px solid var(--light-section-muted);
   border-radius: 50%;
-  color: #171310;
+  color: var(--light-section-ink);
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease,
@@ -157,9 +157,9 @@
 
 .faq-item__trigger:hover .faq-item__icon,
 .faq-item__trigger:focus-visible .faq-item__icon {
-  background: #171310;
-  border-color: #171310;
-  color: #f4f0e8;
+  background: var(--light-section-ink);
+  border-color: var(--light-section-ink);
+  color: var(--light-section-bg);
 }
 
 .faq-item__trigger:focus-visible {
@@ -197,7 +197,7 @@
   max-width: 62ch;
   margin: 0;
   padding: 0 0 clamp(26px, 3vw, 34px);
-  color: #6d675d;
+  color: var(--light-section-muted);
   font-family: var(--font-sans);
   font-size: clamp(0.94rem, 1.05vw, 1rem);
   line-height: 1.75;
