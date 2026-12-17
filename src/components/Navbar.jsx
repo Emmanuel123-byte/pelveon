@@ -12,6 +12,17 @@ const links = [
 function Navbar() {
   const reduceMotion = useReducedMotion()
   const [open, setOpen] = useState(false)
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || 'dark',
+  )
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    document.documentElement.style.colorScheme = next
+    window.localStorage.setItem('pelveon-theme', next)
+    setTheme(next)
+  }
 
   useEffect(() => {
     if (!open) {
@@ -48,6 +59,17 @@ function Navbar() {
           </a>
         ))}
       </nav>
+
+      <button
+        type="button"
+        className="theme-toggle"
+        onClick={toggleTheme}
+        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+        aria-pressed={theme === 'light'}
+        title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+      >
+        <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
+      </button>
 
       <a className="lets-talk" href="mailto:hello@pelveon.com">
         Let&apos;s Talk
@@ -87,6 +109,19 @@ function Navbar() {
                 {link.label}
               </a>
             ))}
+
+            <button
+              type="button"
+              className="theme-toggle mobile-theme-toggle"
+              onClick={() => {
+                toggleTheme()
+              }}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-pressed={theme === 'light'}
+            >
+              <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
+              <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+            </button>
 
             <a
               className="lets-talk mobile-cta"
