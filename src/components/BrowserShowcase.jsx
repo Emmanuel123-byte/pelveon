@@ -7,27 +7,27 @@ function BrowserShowcase() {
           <i />
           <i />
         </span>
-        <span className="win-url">novastudio.co</span>
+        <span className="win-url">pelveon.com</span>
         <span className="win-live" />
       </div>
 
       <div className="browser-body">
         <div className="browser-nav">
           <span className="browser-brand">
-            nova<i>®</i>
+            pelveon<i>®</i>
           </span>
           <span className="browser-links">
             <i>Work</i>
-            <i>Studio</i>
+            <i>Services</i>
             <i>Contact</i>
           </span>
         </div>
 
-        <p className="browser-kicker">Independent design practice</p>
+        <p className="browser-kicker">Design &amp; engineering studio</p>
         <h4 className="browser-title">
-          Ideas shaped
+          Websites built
           <br />
-          into products.
+          to move.
         </h4>
 
         <div className="browser-tiles">
