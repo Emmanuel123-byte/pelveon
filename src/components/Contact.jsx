@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import './Contact.css'
 
-const EMAIL = 'hello@pelveon.com'
+const EMAIL = 'hello.pelveon@gmail.com'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
@@ -116,7 +116,7 @@ export default function Contact() {
                 Send message
               </button>
               <p className="cp-status" role="status" aria-live="polite">
-                {status || 'Replies in under 24h.'}
+                {status || 'Always active to reply.'}
               </p>
             </div>
           </form>
