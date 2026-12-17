@@ -99,7 +99,7 @@ export default function Pricing() {
           </p>
 
           <div className="pricing__actions">
-            <a className="pricing__cta" href="mailto:hello@pelveon.com">
+            <a className="pricing__cta" href="mailto:hello.pelveon@gmail.com">
               Request a quote
               <Arrow />
             </a>
@@ -189,8 +189,8 @@ export default function Pricing() {
             That is normal. Tell us what you want to build and we will help you
             work out the right scope, the right approach and the right price.
           </p>
-          <a className="pricing__email" href="mailto:hello@pelveon.com">
-            hello@pelveon.com
+          <a className="pricing__email" href="mailto:hello.pelveon@gmail.com">
+            hello.pelveon@gmail.com
           </a>
         </section>
       </div>
