@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Icon from './Icon'
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -6,7 +7,7 @@ const NAV_LINKS = [
   { label: 'Services', href: '/#services' },
   { label: 'Pricing', href: '/pricing' },
   { label: 'My plan', href: '/my-plan' },
-  { label: 'Terms of service', href: '/terms' },
+  { label: 'Terms of service', href:'/terms' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Contact', href: '/contact' },
 ]
@@ -14,6 +15,19 @@ const NAV_LINKS = [
 export default function StaticHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [progress, setProgress] = useState(0)
+  const [theme, setTheme] = useState(
+    () => document.documentElement.dataset.theme || 'dark',
+  )
+
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    document.documentElement.style.colorScheme = next
+    window.localStorage.setItem('pelveon-theme', next)
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#000000' : '#f4f7fb')
+    setTheme(next)
+  }
 
   useEffect(() => {
     const onScroll = () => {
@@ -39,17 +53,29 @@ export default function StaticHeader() {
           pelveon<span className="cp-brand__dot">.</span>
         </a>
 
-        <button
-          type="button"
-          className="cp-menu"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="static-nav"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-        </button>
+        <div className="cp-header__actions">
+          <button
+            type="button"
+            className="cp-theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={theme === 'light'}
+          >
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18} />
+          </button>
+
+          <button
+            type="button"
+            className="cp-menu"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="static-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
 
       <div className="cp-progress" aria-hidden="true">

@@ -16,6 +16,11 @@ const preferredTheme =
 document.documentElement.dataset.theme = preferredTheme
 document.documentElement.style.colorScheme = preferredTheme
 
+const metaTheme = document.querySelector('meta[name="theme-color"]')
+if (metaTheme) {
+  metaTheme.setAttribute('content', preferredTheme === 'dark' ? '#000000' : '#f4f7fb')
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
