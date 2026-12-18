@@ -353,7 +353,7 @@
 .hero-lede {
   max-width: 610px;
   margin: 26px auto 0;
-  color: var(--mist);;
+  color: #b7c4da;
   font-family: var(--font-sans);
   font-size: clamp(1rem, 1.2vw, 1.09rem);
   font-weight: 500;
